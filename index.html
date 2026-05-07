@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下班倒计时</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 蓝粉色渐变背景 */
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #a8c0ff 0%, #ffc0cb 50%, #ff9a9e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 60px;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        /* 倒计时时间样式 */
+        .countdown {
+            font-size: 80px;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">下班倒计时</div>
+    <div class="countdown" id="timer">00:00:00</div>
+
+    <script>
+        // 获取下班时间（每天16:30）
+        function getOffWorkTime() {
+            const now = new Date();
+            const off = new Date();
+            
+            // 设置当天16:30
+            off.setHours(16, 30, 0, 0);
+            
+            // 如果当前时间已过16:30，切换为第二天
+            if (now > off) {
+                off.setDate(off.getDate() + 1);
+            }
+            
+            return off;
+        }
+
+        // 倒计时计算与更新
+        function updateTimer() {
+            const now = new Date();
+            const offWork = getOffWorkTime();
+            
+            // 时间差（毫秒）
+            let diff = offWork - now;
+            
+            // 转换时分秒
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // 格式化显示（两位数）
+            const hh = String(hours).padStart(2, '0');
+            const mm = String(minutes).padStart(2, '0');
+            const ss = String(seconds).padStart(2, '0');
+            
+            // 更新页面
+            document.getElementById('timer').innerText = `${hh}:${mm}:${ss}`;
+        }
+
+        // 立即执行一次，再每秒刷新
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
